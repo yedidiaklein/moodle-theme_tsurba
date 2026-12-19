@@ -1,0 +1,107 @@
+// Palettes. This file is read before Boost's defaults.
+//
+// LIGHT is Boost's standard mode, so Bootstrap and Boost are compiled with the light palette below (sky blue, never
+// pure white). DARK is Boost's colour mode [data-bs-theme="dark"]: Boost's own dark.scss
+// is fed the night-blue surfaces here, and tsurba.scss adds the theme's rules for each mode.
+$tsurba-bg: #d7e8f7;
+$tsurba-surface: #e9f3fb;
+$tsurba-surface-2: #dbe9f6;
+$tsurba-line: rgba(35, 121, 181, .24);
+$tsurba-ink: #14304a;
+$tsurba-muted: #4a6580;
+$tsurba-accent: #2379b5;
+$tsurba-accent-2: #165d93;
+$tsurba-indigo: #5c64a4;
+
+$primary: $tsurba-accent;
+$secondary: #5c7a99;
+$success: #1f9d6f;
+$info: #2f8bd0;
+$warning: #d9881a;
+$danger: #cf3b44;
+$light: $tsurba-surface-2;
+$dark: #14304a;
+
+$body-bg: $tsurba-bg;
+$body-color: $tsurba-ink;
+$body-secondary-color: $tsurba-muted;
+$body-emphasis-color: #0b2238;
+$body-secondary-bg: $tsurba-surface;
+$body-tertiary-color: $tsurba-muted;
+$body-tertiary-bg: $tsurba-surface-2;
+$emphasis-color: #0b2238;
+$headings-color: #0b2238;
+$link-color: $tsurba-accent-2;
+$link-hover-color: #0e4672;
+$text-muted: $tsurba-muted;
+$border-color: $tsurba-line;
+$hr-border-color: $tsurba-line;
+
+$card-bg: $tsurba-surface;
+$card-border-color: $tsurba-line;
+$card-cap-bg: $tsurba-surface-2;
+$input-bg: #f1f7fc;
+$input-color: $tsurba-ink;
+$input-border-color: #9dbfdf;
+$input-disabled-bg: #d3e3f3;
+$input-placeholder-color: #7b93ab;
+$form-select-bg: #f1f7fc;
+$form-select-color: $tsurba-ink;
+$dropdown-bg: $tsurba-surface;
+$dropdown-color: $tsurba-ink;
+$dropdown-link-color: $tsurba-ink;
+$dropdown-link-hover-color: #0b2238;
+$dropdown-link-hover-bg: $tsurba-surface-2;
+$dropdown-border-color: $tsurba-line;
+$dropdown-link-active-bg: rgba($tsurba-accent, .16);
+$dropdown-link-active-color: $tsurba-accent-2;
+$list-group-bg: $tsurba-surface;
+$list-group-color: $tsurba-ink;
+$list-group-border-color: $tsurba-line;
+$list-group-hover-bg: $tsurba-surface-2;
+$list-group-action-color: $tsurba-ink;
+$list-group-active-bg: rgba($tsurba-accent, .16);
+$list-group-active-color: $tsurba-accent-2;
+$list-group-active-border-color: rgba($tsurba-accent, .45);
+$nav-pills-link-active-bg: rgba($tsurba-accent, .16);
+$nav-pills-link-active-color: $tsurba-accent-2;
+$modal-content-bg: $tsurba-surface;
+$modal-header-border-color: $tsurba-line;
+$modal-footer-border-color: $tsurba-line;
+$popover-bg: $tsurba-surface;
+$table-color: $tsurba-ink;
+$table-border-color: $tsurba-line;
+$table-striped-bg: rgba(11, 58, 102, .04);
+$table-hover-bg: rgba(11, 58, 102, .07);
+$nav-tabs-border-color: $tsurba-line;
+$nav-tabs-link-active-bg: $tsurba-surface;
+$nav-tabs-link-active-color: $tsurba-accent-2;
+$nav-tabs-link-active-border-color: $tsurba-line $tsurba-line $tsurba-surface;
+$pagination-bg: $tsurba-surface;
+$pagination-border-color: $tsurba-line;
+$pagination-color: $tsurba-ink;
+$pagination-hover-bg: $tsurba-surface-2;
+$pagination-hover-color: #0b2238;
+$pagination-active-bg: rgba($tsurba-accent, .22);
+$pagination-active-color: $tsurba-accent-2;
+$pagination-active-border-color: rgba($tsurba-accent, .45);
+$breadcrumb-bg: transparent;
+$progress-bg: $tsurba-surface-2;
+$toast-background-color: $tsurba-surface;
+$courseindex-item-active-bg: rgba($tsurba-accent, .16);
+$courseindex-item-active-border: rgba($tsurba-accent, .45);
+
+// Moodle (Boost) variables.
+$drawer-bg-color: #cfe2f3;
+$navbar-bg: #c6ddf1;
+
+// Boost's dark colour mode: the night blue instead of neutral greys.
+$dark-surface-page: #0b1220;
+$dark-surface-raised: #121b2e;
+$dark-surface-recessed: #18233a;
+
+$font-family-sans-serif: "Heebo", "Segoe UI", Arial, sans-serif;
+$headings-font-family: $font-family-sans-serif;
+$headings-font-weight: 700;
+$border-radius: .6rem;
+$border-radius-lg: .9rem;

@@ -1,0 +1,742 @@
+// The theme's own styles, after Boost. Two palettes, one set of rules.
+//
+// The rules below are written once, as a mixin that takes the palette as parameters. They are included twice: with the
+// dark palette under [data-bs-theme="dark"], and with the light palette everywhere else. Boost 5.3 puts data-bs-theme on
+// <html> from the user's colour-mode choice (Light / Dark / System), so switching mode needs no extra CSS, no reload
+// flash and no extra stylesheet.
+//
+// The font (Heebo) is loaded with a <link> in the page head (additionalhtmlhead): Moodle's SCSS compiler cannot
+// @import a remote URL.
+
+// Palettes. Dark: night blue and gold. Light: sky blue, never pure white.
+$tsurba-dark: (
+    login-panel: rgba(7, 12, 22, .74),
+    nav-strip: #121b2e,
+    btn-icon-bg: null,
+    tsurba-bg: #0b1220,
+    tsurba-surface: #121b2e,
+    tsurba-surface-2: #18233a,
+    tsurba-line: rgba(226, 232, 240, .1),
+    tsurba-ink: #e7e9ef,
+    tsurba-muted: #9aa5b8,
+    tsurba-gold: #d9b25f,
+    tsurba-gold-2: #f0d48f,
+    ink-strong: #f5efe0,
+    ink-hover: #fff,
+    on-accent: #1a1406,
+    accent-hover-2: #fff0c4,
+    drawer: #0d1526,
+    chrome: #070c16,
+    btn-border: #2b3756,
+    row-hover: #1d2a45,
+    shadow: #000,
+    hair: #fff,
+    glow-2: #5a78c8,
+    icon-bg: #f5efe0,
+    al-danger: #ffd6d8,
+    al-danger-link: #ffb3b6,
+    al-warn: #ffe3b8,
+    al-warn-link: #ffd08a,
+    al-info: #d3e9fb,
+    al-info-link: #a9d3f5,
+    al-success: #ccf2e3,
+    al-success-link: #9be0c4
+);
+
+$tsurba-light: (
+    login-panel: rgba(13, 53, 92, .8),
+    nav-strip: transparent,
+    btn-icon-bg: transparent,
+    tsurba-bg: #d7e8f7,
+    tsurba-surface: #e9f3fb,
+    tsurba-surface-2: #dbe9f6,
+    tsurba-line: rgba(35, 121, 181, .24),
+    tsurba-ink: #14304a,
+    tsurba-muted: #4a6580,
+    tsurba-gold: #2379b5,
+    tsurba-gold-2: #165d93,
+    ink-strong: #0b2238,
+    ink-hover: #0b2238,
+    on-accent: #ffffff,
+    accent-hover-2: #44a4dc,
+    drawer: #cfe2f3,
+    chrome: #c6ddf1,
+    btn-border: #9dbfdf,
+    row-hover: #cfe2f4,
+    shadow: #5b86ad,
+    hair: #0b3a66,
+    glow-2: #5c64a4,
+    icon-bg: #dbe9f6,
+    al-danger: #8a1c24,
+    al-danger-link: #8a1c24,
+    al-warn: #7a4a00,
+    al-warn-link: #7a4a00,
+    al-info: #0f4a7a,
+    al-info-link: #0f4a7a,
+    al-success: #0e5c3e,
+    al-success-link: #0e5c3e
+);
+
+@mixin tsurba-rules($login-panel, $nav-strip, $btn-icon-bg, $tsurba-bg, $tsurba-surface, $tsurba-surface-2, $tsurba-line, $tsurba-ink, $tsurba-muted, $tsurba-gold, $tsurba-gold-2, $ink-strong, $ink-hover, $on-accent, $accent-hover-2, $drawer, $chrome, $btn-border, $row-hover, $shadow, $hair, $glow-2, $icon-bg, $al-danger, $al-danger-link, $al-warn, $al-warn-link, $al-info, $al-info-link, $al-success, $al-success-link) {
+    body {
+        background:
+            radial-gradient(1200px 500px at 85% -10%, rgba($tsurba-gold, .10), transparent 60%),
+            radial-gradient(900px 500px at 0% 0%, rgba($glow-2, .10), transparent 55%),
+            $tsurba-bg;
+        background-attachment: fixed;
+    }
+
+    // Top bar.
+    .navbar.fixed-top,
+    .navbar {
+        background-color: rgba($chrome, .92) !important;
+        border-bottom: 1px solid rgba($tsurba-gold, .25);
+        box-shadow: 0 6px 24px rgba($shadow, .35);
+        backdrop-filter: blur(8px);
+    }
+
+    .navbar .navbar-brand,
+    .navbar .nav-link,
+    .navbar .btn,
+    .navbar .icon,
+    .navbar .usermenu .dropdown-toggle,
+    .navbar .popover-region-toggle {
+        color: $tsurba-ink !important;
+    }
+
+    .navbar .primary-navigation .navigation .nav-link.active,
+    .navbar .primary-navigation .navigation .nav-link:hover {
+        color: $tsurba-gold-2 !important;
+        border-bottom-color: $tsurba-gold !important;
+    }
+
+    .navbar .navbar-brand {
+        font-family: $headings-font-family;
+        font-weight: 900;
+        letter-spacing: .02em;
+    }
+
+    // Pages, cards, blocks.
+    #page,
+    #page.drawers,
+    #topofscroll,
+    .main-inner,
+    #page-wrapper {
+        background: transparent !important;
+    }
+
+    .bg-white,
+    .bg-light,
+    .card,
+    .block,
+    #region-main,
+    .course-content,
+    .page-header-headings + *,
+    .moremenu,
+    .secondary-navigation,
+    .activity-header,
+    .form-control,
+    .custom-select,
+    .form-select,
+    .list-group-item,
+    .dropdown-menu,
+    .modal-content,
+    .popover,
+    .toast,
+    .dashboard-card,
+    .course-card,
+    .courseindex,
+    .tertiary-navigation {
+        background-color: $tsurba-surface !important;
+        color: $tsurba-ink;
+        border-color: $tsurba-line !important;
+    }
+
+    #region-main {
+        border-radius: 1rem;
+        border: 1px solid $tsurba-line;
+        box-shadow: 0 18px 40px rgba($shadow, .25);
+    }
+
+    .secondary-navigation {
+        border-radius: .9rem;
+        border: 1px solid $tsurba-line;
+    }
+
+    .text-dark,
+    .text-body,
+    .text-reset {
+        color: $tsurba-ink !important;
+    }
+
+    .text-muted,
+    .dimmed_text,
+    .activity-description,
+    .small.text-muted {
+        color: $tsurba-muted !important;
+    }
+
+    h1, h2, h3, h4, .h1, .h2, .h3, .h4,
+    .page-header-headings h1,
+    .sectionname,
+    .coursename,
+    .activityname a {
+        font-family: $headings-font-family;
+    }
+
+    .page-header-headings h1,
+    .sectionname {
+        color: $ink-strong;
+    }
+
+    // Drawers and course index.
+    .drawer,
+    .drawer.drawer-left,
+    .drawer.drawer-right,
+    .courseindex .courseindex-section {
+        background-color: $drawer !important;
+        color: $tsurba-ink;
+        border-color: $tsurba-line !important;
+    }
+
+    .courseindex .courseindex-item.pageitem,
+    .courseindex .courseindex-section-title .courseindex-link {
+        color: $tsurba-ink;
+    }
+
+    .courseindex .courseindex-item.pageitem {
+        background-color: rgba($tsurba-gold, .18) !important;
+        color: $ink-hover;
+    }
+
+    // Course page.
+    .course-section,
+    .section .activity-item,
+    .activity-item {
+        background-color: transparent;
+        border-color: $tsurba-line !important;
+    }
+
+    .activity-item:not(.activityinline) {
+        border-radius: .8rem;
+    }
+
+    .activityiconcontainer,
+    .activityiconcontainer.content,
+    .activityiconcontainer.collaboration,
+    .activityiconcontainer.communication,
+    .activityiconcontainer.assessment,
+    .activityiconcontainer.interactivecontent,
+    .activityiconcontainer.administration {
+        background-color: $icon-bg !important;
+    }
+
+    // Buttons.
+    .btn-primary {
+        background: linear-gradient(135deg, $tsurba-gold, $tsurba-gold-2);
+        border: 0;
+        color: $on-accent !important;
+        font-weight: 700;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background: linear-gradient(135deg, $tsurba-gold-2, $accent-hover-2);
+        color: $on-accent !important;
+    }
+
+    .btn-secondary,
+    .btn-outline-secondary {
+        background-color: $tsurba-surface-2;
+        border-color: $btn-border;
+        color: $tsurba-ink !important;
+    }
+
+    .btn-link {
+        color: $tsurba-gold-2;
+    }
+
+    // Tables and forms.
+    .table,
+    .generaltable,
+    table.flexible {
+        color: $tsurba-ink;
+        --bs-table-bg: transparent;
+        --bs-table-color: #{$tsurba-ink};
+    }
+
+    .generaltable thead th,
+    table.flexible thead th {
+        background-color: $tsurba-surface-2 !important;
+        color: $ink-strong;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: $tsurba-gold;
+        box-shadow: 0 0 0 .2rem rgba($tsurba-gold, .25);
+    }
+
+    // Footer.
+    #page-footer,
+    .footer-popover,
+    .btn-footer-popover {
+        background-color: $chrome !important;
+        color: $tsurba-muted !important;
+    }
+
+    // Login page.
+    #page-login-index {
+        background:
+            linear-gradient(180deg, rgba($chrome, .55), rgba($chrome, .9)),
+            radial-gradient(900px 500px at 50% -10%, rgba($tsurba-gold, .22), transparent 60%),
+            $tsurba-bg !important;
+    }
+
+    #page-login-index .login-container,
+    #page-login-index .loginform {
+        background-color: rgba($tsurba-surface, .92) !important;
+        border: 1px solid rgba($tsurba-gold, .3);
+        border-radius: 1.2rem;
+        box-shadow: 0 24px 60px rgba($shadow, .45);
+        color: $tsurba-ink;
+    }
+
+    #page-login-index .login-heading,
+    #page-login-index h2 {
+        font-family: $headings-font-family;
+        color: $ink-strong;
+    }
+
+    // Front page: the hero and sections live in the site home summary (inline styled), full width here.
+    #page-site-index #region-main {
+        background: transparent !important;
+        border: 0;
+        box-shadow: none;
+    }
+
+    #page-site-index .sitetopic .summary {
+        margin: 0;
+    }
+
+    #page-site-index .frontpage-course-list-all .coursebox,
+    #page-site-index .frontpage-course-list-enrolled .coursebox,
+    #page-site-index .courses .coursebox {
+        background-color: $tsurba-surface;
+        border: 1px solid $tsurba-line;
+        border-radius: 1rem;
+        padding: 1rem 1.2rem;
+    }
+
+    // Moodle 5 section containers (white in Boost).
+    .section-item,
+    .course-section .section-item,
+    .course-content .section-item {
+        background-color: $tsurba-surface !important;
+        border-color: $tsurba-line !important;
+        color: inherit;
+    }
+
+    // Front page: the designed section stands on the page itself; the hero already carries the site name.
+    #page-site-index .section-item {
+        background: transparent !important;
+        border: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+    }
+
+    #page-site-index #page-header {
+        display: none;
+    }
+
+    #page-site-index #frontpage-available-course-list h2,
+    #page-site-index .frontpage-course-list-all h2 {
+        color: $ink-strong;
+        text-align: center;
+    }
+
+    // Moodle 5 activity list area inside a section (light grey in Boost).
+    .section-content-inner {
+        background-color: transparent !important;
+    }
+
+    #page-site-index .section-content-inner:empty,
+    #page-site-index .section-content-inner:not(:has(.activity)) {
+        display: none;
+    }
+
+    // Bootstrap components keep their own colour variables (set on the component, compiled once), so each mode sets them.
+    .dropdown-menu {
+        --bs-dropdown-color: #{$tsurba-ink};
+        --bs-dropdown-bg: #{$tsurba-surface};
+        --bs-dropdown-border-color: #{$tsurba-line};
+        --bs-dropdown-link-color: #{$tsurba-ink};
+        --bs-dropdown-link-hover-color: #{$ink-hover};
+        --bs-dropdown-link-hover-bg: #{$tsurba-surface-2};
+        --bs-dropdown-link-active-color: #{$tsurba-gold-2};
+        --bs-dropdown-link-active-bg: #{rgba($tsurba-gold, .18)};
+        --bs-dropdown-divider-bg: #{$tsurba-line};
+        --bs-dropdown-header-color: #{$tsurba-muted};
+    }
+
+    .list-group {
+        --bs-list-group-color: #{$tsurba-ink};
+        --bs-list-group-bg: #{$tsurba-surface};
+        --bs-list-group-border-color: #{$tsurba-line};
+        --bs-list-group-action-color: #{$tsurba-ink};
+        --bs-list-group-action-hover-color: #{$ink-hover};
+        --bs-list-group-action-hover-bg: #{$tsurba-surface-2};
+        --bs-list-group-active-color: #{$tsurba-gold-2};
+        --bs-list-group-active-bg: #{rgba($tsurba-gold, .18)};
+        --bs-list-group-active-border-color: #{rgba($tsurba-gold, .45)};
+    }
+
+    .nav-tabs {
+        --bs-nav-tabs-border-color: #{$tsurba-line};
+        --bs-nav-tabs-link-hover-border-color: #{$tsurba-line};
+        --bs-nav-tabs-link-active-color: #{$tsurba-gold-2};
+        --bs-nav-tabs-link-active-bg: #{$tsurba-surface};
+        --bs-nav-tabs-link-active-border-color: #{$tsurba-line};
+        --bs-nav-link-color: #{$tsurba-ink};
+        --bs-nav-link-hover-color: #{$tsurba-gold-2};
+    }
+
+    .nav-pills {
+        --bs-nav-pills-link-active-color: #{$tsurba-gold-2};
+        --bs-nav-pills-link-active-bg: #{rgba($tsurba-gold, .18)};
+        --bs-nav-link-color: #{$tsurba-ink};
+    }
+
+    .pagination {
+        --bs-pagination-color: #{$tsurba-ink};
+        --bs-pagination-bg: #{$tsurba-surface};
+        --bs-pagination-border-color: #{$tsurba-line};
+        --bs-pagination-hover-color: #{$ink-hover};
+        --bs-pagination-hover-bg: #{$tsurba-surface-2};
+        --bs-pagination-hover-border-color: #{$tsurba-line};
+        --bs-pagination-focus-color: #{$ink-hover};
+        --bs-pagination-focus-bg: #{$tsurba-surface-2};
+        --bs-pagination-active-color: #{$tsurba-gold-2};
+        --bs-pagination-active-bg: #{rgba($tsurba-gold, .22)};
+        --bs-pagination-active-border-color: #{rgba($tsurba-gold, .45)};
+        --bs-pagination-disabled-color: #{$tsurba-muted};
+        --bs-pagination-disabled-bg: #{$tsurba-surface};
+    }
+
+    .card {
+        --bs-card-bg: #{$tsurba-surface};
+        --bs-card-color: #{$tsurba-ink};
+        --bs-card-border-color: #{$tsurba-line};
+        --bs-card-cap-bg: #{$tsurba-surface-2};
+    }
+
+    .modal {
+        --bs-modal-bg: #{$tsurba-surface};
+        --bs-modal-color: #{$tsurba-ink};
+        --bs-modal-border-color: #{$tsurba-line};
+        --bs-modal-header-border-color: #{$tsurba-line};
+        --bs-modal-footer-border-color: #{$tsurba-line};
+    }
+
+    .popover {
+        --bs-popover-bg: #{$tsurba-surface};
+        --bs-popover-border-color: #{$tsurba-line};
+        --bs-popover-body-color: #{$tsurba-ink};
+        --bs-popover-header-bg: #{$tsurba-surface-2};
+        --bs-popover-header-color: #{$ink-strong};
+    }
+
+    .toast {
+        --bs-toast-bg: #{$tsurba-surface};
+        --bs-toast-color: #{$tsurba-ink};
+        --bs-toast-border-color: #{$tsurba-line};
+        --bs-toast-header-bg: #{$tsurba-surface-2};
+        --bs-toast-header-color: #{$tsurba-ink};
+    }
+
+    .progress {
+        --bs-progress-bg: #{$tsurba-surface-2};
+    }
+
+    .breadcrumb {
+        --bs-breadcrumb-divider-color: #{$tsurba-muted};
+        --bs-breadcrumb-item-active-color: #{$tsurba-muted};
+    }
+
+    // Controls that take Bootstrap's compiled "primary" take the mode's accent instead.
+    .progress {
+        --bs-progress-bar-bg: #{$tsurba-gold};
+    }
+
+    .form-check-input:checked,
+    .form-check-input[type="checkbox"]:indeterminate {
+        background-color: $tsurba-gold;
+        border-color: $tsurba-gold;
+    }
+
+    // The menu strip inside the top bar takes the bar's colour (light mode), not the card colour.
+    .navbar .moremenu,
+    .navbar .primary-navigation .navigation {
+        background-color: $nav-strip !important;
+    }
+
+    // Round icon buttons (collapse arrows) are white in Boost's light palette.
+    .btn-icon,
+    .btn-icon:hover {
+        background-color: $btn-icon-bg !important;
+    }
+
+    // Top bar menu: no light "pill" behind the current page.
+    .navbar .moremenu .nav-link,
+    .navbar .primary-navigation .nav-link {
+        background-color: transparent !important;
+        border-radius: 0;
+    }
+
+    .navbar .moremenu .nav-link.active,
+    .navbar .moremenu .nav-link[aria-current="true"],
+    .navbar .primary-navigation .nav-link[aria-current="true"] {
+        color: $tsurba-gold-2 !important;
+        border-bottom: 2px solid $tsurba-gold !important;
+    }
+
+    // Moodle 5.3 login layout: the panel over the image (left) and the form side (right).
+    body.pagelayout-login #page .login-layout-left-content {
+        background-color: $login-panel !important;
+        border: 1px solid rgba($tsurba-gold, .35);
+        border-radius: 1.2rem;
+        box-shadow: 0 24px 60px rgba($shadow, .45);
+        backdrop-filter: blur(4px);
+    }
+
+    body.pagelayout-login #page .login-layout-right {
+        background-color: $tsurba-bg !important;
+    }
+
+    body.pagelayout-login .login-welcome,
+    body.pagelayout-login h1,
+    body.pagelayout-login h2 {
+        color: $ink-strong;
+    }
+
+    // Moodle 5.3 design-system nav pills (top bar): gold instead of a light grey pill.
+    .mds-nav-pill {
+        color: $tsurba-ink !important;
+    }
+
+    .mds-nav-pill--selected {
+        background-color: rgba($tsurba-gold, .16) !important;
+        color: $tsurba-gold-2 !important;
+    }
+
+    .mds-nav-pill__indicator {
+        background-color: $tsurba-gold !important;
+    }
+
+    // Course page (Moodle 5): activity cards and names on the dark surface.
+    .course-content .activity-item,
+    .course-content .activity,
+    .course-content .activity-item.focus-control {
+        background-color: $tsurba-surface-2 !important;
+        color: $tsurba-ink;
+    }
+
+    .course-content .activity-item:hover {
+        background-color: $row-hover !important;
+    }
+
+    .activityname,
+    .activityname a,
+    .instancename,
+    .course-content .sectionname,
+    .course-content .sectionname a,
+    .course-section-header h3,
+    .course-section-header h3 a {
+        color: $ink-strong !important;
+    }
+
+    .activity-altcontent,
+    .activity-information,
+    .activity-dates,
+    .course-content .description {
+        color: $tsurba-muted;
+    }
+
+    // One font everywhere: Moodle 5.3 design-system components (nav pills...) set their own font.
+    [class^="mds-"],
+    [class*=" mds-"] {
+        font-family: $font-family-sans-serif !important;
+    }
+
+    // Login form: the username field as wide as the password field.
+    .login-form .login-input-wrapper > .form-control,
+    .login-form .login-form-username .form-control {
+        width: 100%;
+    }
+
+    // Alerts on the dark background: tinted, not light pastel boxes.
+    .alert-danger {
+        background-color: rgba(229, 100, 106, .14);
+        border-color: rgba(229, 100, 106, .45);
+        color: $al-danger;
+    }
+
+    .alert-warning {
+        background-color: rgba(233, 162, 59, .14);
+        border-color: rgba(233, 162, 59, .45);
+        color: $al-warn;
+    }
+
+    .alert-info {
+        background-color: rgba(90, 169, 230, .14);
+        border-color: rgba(90, 169, 230, .45);
+        color: $al-info;
+    }
+
+    .alert-success {
+        background-color: rgba(63, 182, 139, .14);
+        border-color: rgba(63, 182, 139, .45);
+        color: $al-success;
+    }
+
+    .alert a {
+        color: inherit;
+        text-decoration: underline;
+    }
+
+    // Active items on every menu: gold tint with light-gold text (Boost uses light-grey fills = white on white).
+    .nav-link.active,
+    .nav-tabs .nav-link.active,
+    .nav-pills .nav-link.active,
+    .nav-pills .show > .nav-link,
+    .moremenu .nav-link.active,
+    .secondary-navigation .nav-link.active,
+    .secondary-navigation .nav-link[aria-current="true"],
+    .tertiary-navigation .nav-link.active,
+    .dropdown-item.active,
+    .dropdown-item[aria-current="true"],
+    .dropdown-item:active,
+    .list-group-item.active,
+    .list-group-item-action.active,
+    .list-group-item-action[aria-current="true"],
+    .courseindex .courseindex-item.active,
+    .courseindex .courseindex-section.active,
+    .page-item.active .page-link,
+    .dropdown-item-active,
+    [data-filterby].active {
+        background-color: rgba($tsurba-gold, .18) !important;
+        color: $tsurba-gold-2 !important;
+        border-color: rgba($tsurba-gold, .45) !important;
+    }
+
+    .nav-tabs .nav-link.active,
+    .secondary-navigation .nav-link.active,
+    .moremenu .nav-link.active {
+        border-bottom: 2px solid $tsurba-gold !important;
+    }
+
+    .list-group-item.active *,
+    .dropdown-item.active *,
+    .nav-link.active .icon,
+    .courseindex-item.active a,
+    .courseindex-item.active .icon {
+        color: inherit !important;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item:focus,
+    .list-group-item-action:hover,
+    .list-group-item-action:focus,
+    .page-item .page-link:hover {
+        background-color: $tsurba-surface-2 !important;
+        color: $ink-hover !important;
+    }
+
+    // Secondary-nav selected pill is matched by .active only (not --selected): same gold tint.
+    .mds-nav-pill.active,
+    .secondary-navigation .navigation.secondarynav-tabbar .mds-nav-pill.active,
+    .secondary-navigation .navigation.secondarynav-tabbar .mds-nav-pill--selected:visited,
+    .primary-navigation .navigation.primarynav-navbar .mds-nav-pill--selected:visited {
+        background-color: rgba($tsurba-gold, .16) !important;
+        color: $tsurba-gold-2 !important;
+        border-bottom: 0 !important;
+    }
+
+    // Links inside tinted alerts: Bootstrap's dark-on-light link colours vanish on the dark tint.
+    .alert-danger a:not(.btn), .alert-danger .alert-link { color: $al-danger-link !important; }
+    .alert-warning a:not(.btn), .alert-warning .alert-link { color: $al-warn-link !important; }
+    .alert-info a:not(.btn), .alert-info .alert-link { color: $al-info-link !important; }
+    .alert-success a:not(.btn), .alert-success .alert-link { color: $al-success-link !important; }
+
+    // Inline-editable names in the video list (plugin class "hidden_input"): the plugin makes the field
+    // transparent but never sets its text colour, so the browser default (black) sat on the dark table.
+    input.hidden_input,
+    input.ajax_edit {
+        color: $tsurba-ink !important;
+        background-color: transparent !important;
+        text-overflow: ellipsis;
+    }
+
+    input.hidden_input:hover,
+    input.hidden_input:focus,
+    input.ajax_edit:hover,
+    input.ajax_edit:focus {
+        color: $ink-hover !important;
+        background-color: $tsurba-surface-2 !important;
+        border: 1px solid rgba($tsurba-gold, .55) !important;
+        box-shadow: none !important;
+        outline: none;
+    }
+}
+
+// Variables of the two modes that live on <html> itself (they cannot be nested in the mixin above).
+@mixin tsurba-root($bg, $ink, $gold, $gold-2, $ink-strong, $muted, $surface, $surface-2, $line, $hair) {
+    background-color: $bg;
+    --mds-bg-nav-pill-selected: #{rgba($gold, .16)};
+    --mds-bg-nav-pill-hover: #{rgba($hair, .06)};
+    --mds-bg-nav-pill-pressed: #{rgba($hair, .1)};
+    --mds-text-default: #{$ink};
+    --mds-text-subtle: #{$ink};
+}
+
+// Dark mode: Boost's own dark palette (dark.scss) fed with the night-blue surfaces, plus Bootstrap's colour variables set
+// to this theme's values (text, links, borders), which Boost's neutral greys would otherwise provide.
+html[data-bs-theme="dark"] {
+    @include tsurba-root(map-get($tsurba-dark, tsurba-bg), map-get($tsurba-dark, tsurba-ink), map-get($tsurba-dark, tsurba-gold), map-get($tsurba-dark, tsurba-gold-2),
+        map-get($tsurba-dark, ink-strong), map-get($tsurba-dark, tsurba-muted), map-get($tsurba-dark, tsurba-surface), map-get($tsurba-dark, tsurba-surface-2),
+        map-get($tsurba-dark, tsurba-line), map-get($tsurba-dark, hair));
+    --bs-body-color: #{map-get($tsurba-dark, tsurba-ink)};
+    --bs-body-color-rgb: #{red(map-get($tsurba-dark, tsurba-ink))}, #{green(map-get($tsurba-dark, tsurba-ink))}, #{blue(map-get($tsurba-dark, tsurba-ink))};
+    --bs-body-bg: #{map-get($tsurba-dark, tsurba-bg)};
+    --bs-emphasis-color: #{map-get($tsurba-dark, ink-strong)};
+    --bs-heading-color: #{map-get($tsurba-dark, ink-strong)};
+    --bs-secondary-color: #{map-get($tsurba-dark, tsurba-muted)};
+    --bs-tertiary-color: #{map-get($tsurba-dark, tsurba-muted)};
+    --bs-secondary-bg: #{map-get($tsurba-dark, tsurba-surface)};
+    --bs-tertiary-bg: #{map-get($tsurba-dark, tsurba-surface-2)};
+    --bs-border-color: #{map-get($tsurba-dark, tsurba-line)};
+    --bs-link-color: #{map-get($tsurba-dark, tsurba-gold-2)};
+    --bs-link-color-rgb: #{red(map-get($tsurba-dark, tsurba-gold-2))}, #{green(map-get($tsurba-dark, tsurba-gold-2))}, #{blue(map-get($tsurba-dark, tsurba-gold-2))};
+    --bs-link-hover-color: #fff3cf;
+    --bs-link-hover-color-rgb: 255, 243, 207;
+    // Bootstrap's "primary" is compiled once (the light blue): in the dark mode it is the gold.
+    --bs-primary: #{map-get($tsurba-dark, tsurba-gold)};
+    --bs-primary-rgb: #{red(map-get($tsurba-dark, tsurba-gold))}, #{green(map-get($tsurba-dark, tsurba-gold))}, #{blue(map-get($tsurba-dark, tsurba-gold))};
+    --bs-primary-text-emphasis: #{map-get($tsurba-dark, tsurba-gold-2)};
+    --bs-primary-bg-subtle: #{rgba(map-get($tsurba-dark, tsurba-gold), .18)};
+    --bs-primary-border-subtle: #{rgba(map-get($tsurba-dark, tsurba-gold), .45)};
+}
+
+html:not([data-bs-theme="dark"]) {
+    @include tsurba-root(map-get($tsurba-light, tsurba-bg), map-get($tsurba-light, tsurba-ink), map-get($tsurba-light, tsurba-gold), map-get($tsurba-light, tsurba-gold-2),
+        map-get($tsurba-light, ink-strong), map-get($tsurba-light, tsurba-muted), map-get($tsurba-light, tsurba-surface), map-get($tsurba-light, tsurba-surface-2),
+        map-get($tsurba-light, tsurba-line), map-get($tsurba-light, hair));
+}
+
+[data-bs-theme="dark"] {
+    @include tsurba-rules(map-get($tsurba-dark, login-panel), map-get($tsurba-dark, nav-strip), map-get($tsurba-dark, btn-icon-bg), map-get($tsurba-dark, tsurba-bg), map-get($tsurba-dark, tsurba-surface), map-get($tsurba-dark, tsurba-surface-2), map-get($tsurba-dark, tsurba-line), map-get($tsurba-dark, tsurba-ink), map-get($tsurba-dark, tsurba-muted), map-get($tsurba-dark, tsurba-gold), map-get($tsurba-dark, tsurba-gold-2), map-get($tsurba-dark, ink-strong), map-get($tsurba-dark, ink-hover), map-get($tsurba-dark, on-accent), map-get($tsurba-dark, accent-hover-2), map-get($tsurba-dark, drawer), map-get($tsurba-dark, chrome), map-get($tsurba-dark, btn-border), map-get($tsurba-dark, row-hover), map-get($tsurba-dark, shadow), map-get($tsurba-dark, hair), map-get($tsurba-dark, glow-2), map-get($tsurba-dark, icon-bg), map-get($tsurba-dark, al-danger), map-get($tsurba-dark, al-danger-link), map-get($tsurba-dark, al-warn), map-get($tsurba-dark, al-warn-link), map-get($tsurba-dark, al-info), map-get($tsurba-dark, al-info-link), map-get($tsurba-dark, al-success), map-get($tsurba-dark, al-success-link));
+}
+
+html:not([data-bs-theme="dark"]) {
+    @include tsurba-rules(map-get($tsurba-light, login-panel), map-get($tsurba-light, nav-strip), map-get($tsurba-light, btn-icon-bg), map-get($tsurba-light, tsurba-bg), map-get($tsurba-light, tsurba-surface), map-get($tsurba-light, tsurba-surface-2), map-get($tsurba-light, tsurba-line), map-get($tsurba-light, tsurba-ink), map-get($tsurba-light, tsurba-muted), map-get($tsurba-light, tsurba-gold), map-get($tsurba-light, tsurba-gold-2), map-get($tsurba-light, ink-strong), map-get($tsurba-light, ink-hover), map-get($tsurba-light, on-accent), map-get($tsurba-light, accent-hover-2), map-get($tsurba-light, drawer), map-get($tsurba-light, chrome), map-get($tsurba-light, btn-border), map-get($tsurba-light, row-hover), map-get($tsurba-light, shadow), map-get($tsurba-light, hair), map-get($tsurba-light, glow-2), map-get($tsurba-light, icon-bg), map-get($tsurba-light, al-danger), map-get($tsurba-light, al-danger-link), map-get($tsurba-light, al-warn), map-get($tsurba-light, al-warn-link), map-get($tsurba-light, al-info), map-get($tsurba-light, al-info-link), map-get($tsurba-light, al-success), map-get($tsurba-light, al-success-link));
+}
